@@ -17,7 +17,6 @@ export const cinmuxNavigation = [
   { label: 'Agents', href: `${routes.cinmux}#agents` },
   { label: 'Sessions', href: `${routes.cinmux}#sessions` },
   { label: 'Anywhere', href: `${routes.cinmux}#anywhere` },
-  { label: 'Install', href: `${routes.cinmux}#install` },
 ] as const
 
 export const cinmuxCommands = {

@@ -425,9 +425,7 @@
 .layered .row[data-activity='waiting'] {
   --cw-lift: 1;
   background: color-mix(in srgb, var(--cw-warning) 16%, var(--cw-bg));
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--cw-warning) 75%, transparent),
-    0 0 calc(30 * var(--u)) color-mix(in srgb, var(--cw-warning) 45%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cw-warning) 75%, transparent);
 }
 
 @keyframes spin {

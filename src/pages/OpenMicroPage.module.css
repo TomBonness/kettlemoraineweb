@@ -1,17 +1,13 @@
 .page {
-  --product-gradient: linear-gradient(90deg, #e2c58f 0%, #c9a96a 35%, #5b8cff 75%, #0548fd 100%);
-  --product-glow-a: rgb(201 169 106 / 14%);
-  --product-glow-b: rgb(5 72 253 / 16%);
-  --product-hover: #e2c58f;
-  --om-void: #08090b;
+  --om-card: #182438;
 }
 
 .page h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(3.2rem, 6.2vw, 5.8rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
+  font-size: clamp(3rem, 4.8vw, 5rem);
+  font-weight: 450;
+  letter-spacing: -0.045em;
   line-height: 1;
 }
 
@@ -21,17 +17,13 @@
 }
 
 .connectSection h2 em {
-  padding-right: 0.08em;
-  background: var(--product-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #b6cef6;
 }
 
 .connectSection {
-  position: relative;
   overflow: hidden;
-  color: #f7f7f3;
+  background: var(--graphite);
+  color: var(--canvas);
 }
 
 .connectSection .lead {
@@ -80,7 +72,7 @@
 /* Design */
 
 .designSection {
-  background: var(--canvas);
+  border-top: 1px solid var(--hairline);
 }
 
 .material {
@@ -121,13 +113,6 @@
 }
 
 /* Connectivity */
-
-.connectSection {
-  --om-card: #0e1013;
-  background:
-    radial-gradient(50% 30% at 50% 30%, rgb(201 169 106 / 8%), transparent 70%),
-    var(--om-void);
-}
 
 .deskScene {
   overflow: hidden;
@@ -172,16 +157,8 @@
   min-width: 0;
   padding: 1.8rem 1.6rem 2rem;
   border: 1px solid #1d2026;
-  border-radius: 18px;
+  border-radius: var(--radius-small);
   background: var(--om-card);
-  transition:
-    transform 500ms var(--motion-ease),
-    border-color 500ms var(--motion-ease);
-}
-
-.connection:hover {
-  border-color: #2d323b;
-  transform: translateY(-3px);
 }
 
 .connectionIcon {
@@ -189,17 +166,7 @@
   width: 52px;
   height: 52px;
   margin: 0 0 1.6rem;
-  color: #e2c58f;
-}
-
-.connection .connectionLabel {
-  margin: 0 0 0.6rem;
-  color: #8a909b;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: #b6cef6;
 }
 
 .connection h3 {
@@ -224,8 +191,8 @@
 /* Open source */
 
 .sourceSection {
-  border-block: 1px solid #d3d8ce;
-  background: #eceee9;
+  border-block: 1px solid var(--hairline);
+  background: #f0f3f8;
 }
 
 .sourceGrid {
@@ -302,29 +269,6 @@
   box-shadow: 0 50px 90px -50px rgb(10 12 16 / 60%);
 }
 
-/* Waitlist */
-
-.signup {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-top: clamp(4rem, 8vw, 6rem);
-  background:
-    radial-gradient(40% 30% at 50% 0%, rgb(201 169 106 / 12%), transparent 70%),
-    radial-gradient(50% 40% at 50% 10%, rgb(5 72 253 / 10%), transparent 70%),
-    var(--graphite);
-}
-
-.signup > section {
-  border-top: 0;
-  background: transparent;
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.signup :global(.sectionInner) {
-  max-width: calc(var(--content-max) - var(--gutter) * 2);
-}
-
 @media (max-width: 1050px) {
   .sectionIntro,
   .sourceGrid {
@@ -363,9 +307,5 @@
   .deskScene img {
     animation: none;
     scale: none;
-  }
-
-  .connection {
-    transition: none;
   }
 }

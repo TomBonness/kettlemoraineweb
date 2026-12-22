@@ -15,8 +15,8 @@ describe('page routing', () => {
     expect(destinations).toEqual(
       expect.arrayContaining([
         '/products/open-micro',
-        '/products/cinference-engine',
-        '/products/lavtype',
+        '/products/qwengine',
+        '/products/wiimii',
         '/products/cinmux',
       ]),
     )
@@ -37,35 +37,26 @@ describe('page routing', () => {
     )
   })
 
-  it.each(['/products/cinference-engine', '/products/cinference-engine/'])(
-    'renders Cinference Engine at %s',
-    (path) => {
-      renderPath(path)
-
-      expect(
-        screen.getByRole('heading', { level: 1, name: 'Cinference Engine' }),
-      ).toBeInTheDocument()
-      expect(document.title).toBe('Cinference Engine — Kettle Moraine Research Labs')
-      expect(screen.getAllByRole('link', { name: 'Get the installer' })[0]).toHaveAttribute(
-        'href',
-        '/pending',
-      )
-      expect(screen.getByRole('link', { name: 'View source' })).toHaveAttribute('href', '/pending')
-    },
-  )
-
-  it.each(['/products/lavtype', '/products/lavtype/'])('renders Lavtype at %s', (path) => {
+  it.each(['/products/qwengine', '/products/qwengine/'])('renders qwengine at %s', (path) => {
     renderPath(path)
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Lavtype' })).toBeInTheDocument()
-    expect(document.title).toBe('Lavtype — Kettle Moraine Research Labs')
-    expect(screen.getAllByRole('link', { name: 'Download Lavtype' })[0]).toHaveAttribute(
+    expect(screen.getByRole('heading', { level: 1, name: 'qwengine' })).toBeInTheDocument()
+    expect(document.title).toBe('qwengine — Kettle Moraine Research Labs')
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute('href', '#setup')
+    expect(screen.getByRole('link', { name: 'View source' })).toHaveAttribute(
       'href',
-      '/pending',
+      'https://github.com/satellitedown/qwengine',
     )
-    expect(screen.getAllByRole('link', { name: 'View source' })[0]).toHaveAttribute(
+  })
+
+  it.each(['/products/wiimii', '/products/wiimii/'])('renders WiiMii at %s', (path) => {
+    renderPath(path)
+
+    expect(screen.getByRole('heading', { level: 1, name: 'WiiMii' })).toBeInTheDocument()
+    expect(document.title).toBe('WiiMii — Kettle Moraine Research Labs')
+    expect(screen.getByRole('link', { name: 'View source' })).toHaveAttribute(
       'href',
-      '/pending',
+      'https://github.com/satellitedown/byte-hnet',
     )
   })
 
@@ -88,11 +79,14 @@ describe('page routing', () => {
     expect(screen.getByRole('link', { name: 'Go back' })).toHaveAttribute('href', '/')
   })
 
-  it('renders the branded not-found fallback for unknown paths', () => {
-    renderPath('/not-a-product')
+  it.each(['/not-a-product', '/products/lavtype', '/products/cinference-engine'])(
+    'offers a way home for unknown or retired paths at %s',
+    (path) => {
+      renderPath(path)
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Page not found.' })).toBeInTheDocument()
-    expect(document.title).toBe('Page not found — Kettle Moraine Research Labs')
-    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
-  })
+      expect(screen.getByRole('heading', { level: 1, name: 'Page not found.' })).toBeInTheDocument()
+      expect(document.title).toBe('Page not found — Kettle Moraine Research Labs')
+      expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
+    },
+  )
 })

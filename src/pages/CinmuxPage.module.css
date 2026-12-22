@@ -1,9 +1,5 @@
 .page {
-  --product-gradient: linear-gradient(90deg, #a3be78 0%, #4cc3a4 45%, #2f86ff 100%);
-  --product-glow-a: rgb(163 190 120 / 12%);
-  --product-glow-b: rgb(47 134 255 / 14%);
-  --product-hover: #a3be78;
-  --cx-void: #08090b;
+  --product-hover: #b6cef6;
   --cx-working: #8ec5b8;
   --cx-waiting: #ff9a5a;
   --cx-idle: #868a93;
@@ -12,9 +8,9 @@
 .page h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(3.2rem, 6.2vw, 5.8rem);
-  font-weight: 500;
-  letter-spacing: -0.06em;
+  font-size: clamp(3rem, 4.8vw, 5rem);
+  font-weight: 450;
+  letter-spacing: -0.045em;
   line-height: 1;
 }
 
@@ -24,27 +20,20 @@
 }
 
 .agentsSection h2 em,
-.anywhereSection h2 em,
-.installSection h2 em {
-  padding-right: 0.08em;
-  background: var(--product-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.anywhereSection h2 em {
+  color: var(--product-hover);
 }
 
 .agentsSection,
-.anywhereSection,
-.installSection {
-  position: relative;
+.anywhereSection {
   overflow: hidden;
-  color: #f7f7f3;
+  background: var(--graphite);
+  color: var(--canvas);
 }
 
 .agentsSection .lead,
-.anywhereSection .lead,
-.installSection .lead {
-  color: #a9afba;
+.anywhereSection .lead {
+  color: #bdc6d4;
 }
 
 .inner {
@@ -87,19 +76,11 @@
 }
 
 .agentsSection .textLink:hover,
-.agentsSection .textLink:focus-visible,
-.installSection .textLink:hover,
-.installSection .textLink:focus-visible {
+.agentsSection .textLink:focus-visible {
   color: var(--product-hover);
 }
 
 /* Agents */
-
-.agentsSection {
-  background:
-    radial-gradient(50% 30% at 50% 40%, rgb(255 154 90 / 7%), transparent 70%),
-    var(--cx-void);
-}
 
 .states {
   display: grid;
@@ -242,8 +223,8 @@
 /* Organize */
 
 .organizeSection {
-  border-block: 1px solid #d3d8ce;
-  background: #eceee9;
+  border-block: 1px solid var(--hairline);
+  background: #f0f3f8;
 }
 
 .organizeGrid {
@@ -282,14 +263,6 @@
   line-height: 1.7;
 }
 
-/* Anywhere */
-
-.anywhereSection {
-  background:
-    radial-gradient(60% 40% at 50% 35%, rgb(47 134 255 / 10%), transparent 70%),
-    var(--graphite);
-}
-
 /* Theme + shortcuts */
 
 .themeSection {
@@ -298,16 +271,14 @@
 }
 
 .shortcutsSection {
-  border-block: 1px solid #d3d8ce;
-  background: #eceee9;
+  border-block: 1px solid var(--hairline);
+  background: #f0f3f8;
 }
 
 /* Install */
 
 .installSection {
-  background:
-    radial-gradient(40% 50% at 78% 50%, rgb(163 190 120 / 10%), transparent 70%),
-    var(--graphite);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .installGrid {
@@ -341,12 +312,12 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid #2c313b;
+  border-bottom: 1px solid var(--hairline);
   font-size: 0.85rem;
 }
 
 .requirements dt {
-  color: #9aa1ad;
+  color: var(--text-secondary);
 }
 
 .requirements dd {
@@ -361,11 +332,11 @@
   margin-top: 2rem;
 }
 
-.installIcon {
-  --icon-face: #151719;
-  --icon-glow-a: rgb(163 190 120 / 45%);
-  --icon-glow-b: rgb(47 134 255 / 38%);
+.installGrid > img {
+  width: min(100%, 30rem);
+  height: auto;
   justify-self: center;
+  mix-blend-mode: multiply;
 }
 
 /* Questions */
@@ -447,8 +418,8 @@
     border-left: 0;
   }
 
-  .installIcon {
-    order: -1;
+  .installGrid > img {
+    display: none;
   }
 }
 

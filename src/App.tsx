@@ -4,11 +4,11 @@ import { applyRouteMetadata } from './lib/metadata'
 import { resolveRoute } from './lib/routes'
 import { CinmuxPage } from './pages/CinmuxPage'
 import { CompanyHomePage } from './pages/CompanyHomePage'
-import { InferencePage } from './pages/InferencePage'
-import { LavtypePage } from './pages/LavtypePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { OpenMicroPage } from './pages/OpenMicroPage'
 import { PendingPage } from './pages/PendingPage'
+import { QwenginePage } from './pages/QwenginePage'
+import { WiiMiiPage } from './pages/WiiMiiPage'
 
 function App() {
   const route = resolveRoute(window.location.pathname)
@@ -18,6 +18,10 @@ function App() {
     applyRouteMetadata(
       route === 'not-found' ? { ...metadata, path: window.location.pathname } : metadata,
     )
+
+    // On cross-page links the browser can look for the fragment before React mounts it.
+    const fragment = window.location.hash.slice(1)
+    if (fragment) document.getElementById(fragment)?.scrollIntoView({ behavior: 'instant' })
   }, [route])
 
   switch (route) {
@@ -25,10 +29,10 @@ function App() {
       return <CompanyHomePage />
     case 'open-micro':
       return <OpenMicroPage />
-    case 'inference':
-      return <InferencePage />
-    case 'lavtype':
-      return <LavtypePage />
+    case 'qwengine':
+      return <QwenginePage />
+    case 'wiimii':
+      return <WiiMiiPage />
     case 'cinmux':
       return <CinmuxPage />
     case 'pending':

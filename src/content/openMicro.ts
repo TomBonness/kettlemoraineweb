@@ -75,7 +75,7 @@ export const headings = {
 export const hero = {
   statement: ['A shortcut you can', 'put your hand on.'],
   description:
-    'Open Micro is a desktop controller concept in development. Map repeated actions to keys, a dial, and touch instead of reaching through menus.',
+    'Map the things you do every day to a key, a turn, or a tap. We’re designing an open-source desktop controller that you can change to suit the way you work.',
   primaryCta: 'Keep me updated',
   secondaryCta: 'See how it’s built',
   baseline: [
@@ -118,24 +118,20 @@ export const waitlistCopy = {
 
 export const connectivityCards = [
   {
-    label: 'USB-C',
-    title: 'Use a cable.',
-    body: 'Connect directly to your computer at your desk.',
+    title: 'USB-C',
+    body: 'Plug straight into your computer at your desk.',
   },
   {
-    label: 'Bluetooth',
-    title: 'Switch computers.',
-    body: 'Keep five bonded profiles for the computers you switch between.',
+    title: 'Bluetooth',
+    body: 'Pair up to five computers and switch between them.',
   },
   {
-    label: 'ZMK + Studio',
-    title: 'Assign your controls.',
-    body: 'Configure the layout and behavior for the actions you repeat, rather than work around a fixed set of shortcuts.',
+    title: 'ZMK Studio',
+    body: 'Assign a shortcut to each key and choose what the dial does.',
   },
   {
-    label: 'Local software',
-    title: 'Run the bridge locally.',
-    body: 'The Rust host software runs on your own computer, with a daemon, CLI, and simulator for macOS, Linux, and Windows.',
+    title: 'Local software',
+    body: 'Run the bridge, command line tools, and simulator on macOS, Linux, or Windows.',
   },
 ] as const
 

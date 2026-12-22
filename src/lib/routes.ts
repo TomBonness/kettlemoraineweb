@@ -1,31 +1,10 @@
-import { routes } from '../content/catalog'
+import { productCatalog, routes, type ProductId } from '../content/catalog'
 
-export type RouteId =
-  | 'home'
-  | 'open-micro'
-  | 'inference'
-  | 'lavtype'
-  | 'cinmux'
-  | 'pending'
-  | 'not-found'
+export type RouteId = 'home' | ProductId | 'pending' | 'not-found'
 
 export function resolveRoute(pathname: string): RouteId {
-  const normalizedPath = pathname === '/' ? pathname : pathname.replace(/\/+$/, '') || '/'
-
-  switch (normalizedPath) {
-    case routes.home:
-      return 'home'
-    case routes.openMicro:
-      return 'open-micro'
-    case routes.inference:
-      return 'inference'
-    case routes.lavtype:
-      return 'lavtype'
-    case routes.cinmux:
-      return 'cinmux'
-    case routes.pending:
-      return 'pending'
-    default:
-      return 'not-found'
-  }
+  const path = pathname.replace(/\/+$/, '') || '/'
+  if (path === routes.home) return 'home'
+  if (path === routes.pending) return 'pending'
+  return productCatalog.find((product) => product.path === path)?.id ?? 'not-found'
 }

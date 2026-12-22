@@ -1,7 +1,7 @@
 import { AgentField } from '../components/AgentField'
 import { StatusGlyph } from '../components/CinmuxWindow'
 import { CopyCommand } from '../components/CopyCommand'
-import { Icon3D } from '../components/Icon3D'
+import { ProjectIllustration } from '../components/ProjectIllustration'
 import { PlatformCarousel } from '../components/PlatformCarousel'
 import { ProductHero } from '../components/ProductHero'
 import { SearchDemo } from '../components/SearchDemo'
@@ -40,7 +40,7 @@ export function CinmuxPage() {
               Every terminal. Every agent. <em>One place.</em>
             </>
           }
-          lead="Persistent terminal workspaces for Linux and macOS. Real terminals in folders, agents you can read at a glance, and sessions that keep running — at your desk or over SSH."
+          lead="Group your terminals by project, see which agent needs you, and pick up where you left off. Your sessions keep running even when the window is closed."
           primary={{ label: 'Install Cinmux', href: '#install' }}
           secondary={{ label: 'View source', href: cinmuxLinks.source }}
           baseline={['Linux · macOS 15+ · any terminal over SSH', 'Open source · MIT licensed']}
@@ -246,27 +246,7 @@ export function CinmuxPage() {
                 </a>
               </div>
             </div>
-            <Icon3D className={styles.installIcon}>
-              <svg viewBox="10 10 108 108" fill="none">
-                <rect
-                  x="27"
-                  y="31"
-                  width="74"
-                  height="66"
-                  rx="7"
-                  stroke="#a3be78"
-                  strokeWidth="5"
-                  style={{ filter: 'drop-shadow(0 0 6px rgb(163 190 120 / 75%))' }}
-                />
-                <path
-                  d="m41 49 13 13-13 13m24 1h20"
-                  stroke="#e6e8e5"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Icon3D>
+            <ProjectIllustration id="cinmux" />
           </div>
         </section>
 

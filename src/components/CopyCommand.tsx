@@ -4,10 +4,9 @@ import styles from './CopyCommand.module.css'
 type CopyCommandProps = {
   command: string
   label?: string
-  tone?: 'dark' | 'light'
 }
 
-export function CopyCommand({ command, label, tone = 'dark' }: CopyCommandProps) {
+export function CopyCommand({ command, label }: CopyCommandProps) {
   const id = useId()
   const [copied, setCopied] = useState(false)
   const reset = useRef(0)
@@ -15,7 +14,7 @@ export function CopyCommand({ command, label, tone = 'dark' }: CopyCommandProps)
   useEffect(() => () => window.clearTimeout(reset.current), [])
 
   return (
-    <div className={`${styles.command} ${tone === 'light' ? styles.light : ''}`}>
+    <div className={styles.command}>
       {label && <span className={styles.label}>{label}</span>}
       <div className={styles.row}>
         <pre>

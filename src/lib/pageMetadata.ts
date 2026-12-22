@@ -1,12 +1,17 @@
 import { routes, type ProductId } from '../content/catalog.ts'
 
-const productionOrigin = 'https://main.d1weoyfvphogxs.amplifyapp.com'
+const productionOrigin = 'https://kmrl.org'
 
 /**
  * Link previews (Messages, Slack, Discord, X…) cache the card image by its URL. Bump this whenever
  * the cards in public/social are re-rendered so shared links pick up the new image.
  */
-const socialImageVersion = 2
+const socialImageVersion = 3
+
+const companyCard = {
+  image: '/social/company.png',
+  imageAlt: 'More from your machine. A radio telescope above a wooded valley.',
+}
 
 export type RouteMetadata = {
   path: string
@@ -19,11 +24,9 @@ export type RouteMetadata = {
 export const routeMetadata: Record<ProductId | 'home' | 'pending' | 'not-found', RouteMetadata> = {
   home: {
     path: routes.home,
-    title: 'Kettle Moraine Research Labs — You have work to do',
-    description:
-      'Hardware, dictation, and local inference for people who would rather be making something than managing software.',
-    image: '/social/company.png',
-    imageAlt: 'Kettle Moraine Research Labs — You have work to do.',
+    title: 'Kettle Moraine Research Labs — More from your machine.',
+    description: 'We build hardware, software, and language models for the computer on your desk.',
+    ...companyCard,
   },
   'open-micro': {
     path: routes.openMicro,
@@ -33,21 +36,21 @@ export const routeMetadata: Record<ProductId | 'home' | 'pending' | 'not-found',
     image: '/social/open-micro.png',
     imageAlt: 'Open Micro — an open-source desktop controller with twelve keys, an encoder, and touch.',
   },
-  inference: {
-    path: routes.inference,
-    title: 'Cinference Engine — Kettle Moraine Research Labs',
+  qwengine: {
+    path: routes.qwengine,
+    title: 'qwengine — Kettle Moraine Research Labs',
     description:
-      'A custom C++/CUDA inference engine that runs a 27B model at up to 970 tokens per second on one RTX 5090, up to 7× faster than llama.cpp on the same card.',
-    image: '/social/inference.png',
-    imageAlt: 'Cinference Engine — 970 tokens per second on one RTX 5090.',
+      'Run Qwen4-35B-A3B on one NVIDIA GPU with a local C++ and CUDA inference engine. See benchmarks and setup instructions.',
+    image: '/social/qwengine.png',
+    imageAlt: 'qwengine — run Qwen4 on a single NVIDIA GPU.',
   },
-  lavtype: {
-    path: routes.lavtype,
-    title: 'Lavtype — Kettle Moraine Research Labs',
+  wiimii: {
+    path: routes.wiimii,
+    title: 'WiiMii — Kettle Moraine Research Labs',
     description:
-      'Say what you were going to type. Lavtype transcribes on your machine and types into the focused app, on macOS or X11 Linux.',
-    image: '/social/lavtype.png',
-    imageAlt: 'Lavtype — local dictation for macOS and X11 Linux.',
+      'WiiMii reads UTF-8 bytes without a tokenizer. See what goes into the model and how we trained it on a single RTX 5090.',
+    image: '/social/wiimii.png',
+    imageAlt: 'WiiMii — a language model that reads raw bytes.',
   },
   cinmux: {
     path: routes.cinmux,
@@ -55,21 +58,19 @@ export const routeMetadata: Record<ProductId | 'home' | 'pending' | 'not-found',
     description:
       'Persistent terminal workspaces for Linux and macOS. Real terminals in folders, every agent’s status at a glance, and sessions that keep running — at your desk or over SSH.',
     image: '/social/cinmux.png',
-    imageAlt: 'Cinmux — every terminal, every agent, one place.',
+    imageAlt: 'Cinmux — keep your terminals and agents running after you close the window.',
   },
   pending: {
     path: routes.pending,
     title: 'Public access pending — Kettle Moraine Research Labs',
     description: 'This isn’t public yet.',
-    image: '/social/company.png',
-    imageAlt: 'Kettle Moraine Research Labs — You have work to do.',
+    ...companyCard,
   },
   'not-found': {
     path: routes.home,
     title: 'Page not found — Kettle Moraine Research Labs',
     description: 'That address doesn’t lead to a page on this site.',
-    image: '/social/company.png',
-    imageAlt: 'Kettle Moraine Research Labs — You have work to do.',
+    ...companyCard,
   },
 }
 

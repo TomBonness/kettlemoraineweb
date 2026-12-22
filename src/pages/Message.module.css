@@ -1,0 +1,23 @@
+.page {
+  display: grid;
+  min-height: max(32rem, calc(100svh - 192px));
+  align-content: center;
+  justify-items: start;
+  max-width: var(--content-max);
+  margin: auto;
+  padding: 5rem var(--gutter);
+}
+
+.page h1 {
+  margin: 0;
+  font: 450 clamp(3.2rem, 7vw, 7rem) / 1.04 var(--font-serif);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.page p {
+  margin: 1.3rem 0 2.25rem;
+  color: var(--text-secondary);
+  font-size: var(--lead-size);
+  line-height: 1.6;
+}

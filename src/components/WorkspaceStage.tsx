@@ -115,7 +115,7 @@ function ListPane() {
 }
 
 /** The split tmux session in the hero window: a build, its tests and a status snapshot. */
-export function WorkspacePanes() {
+function WorkspacePanes() {
   return (
     <>
       <BuildPane />
@@ -148,7 +148,6 @@ export function WorkspaceStage() {
 
   return (
     <div className={`${styles.stage} ${reduced ? styles.still : ''}`} ref={stage}>
-      <div className={styles.glow} aria-hidden="true" />
       <div className={styles.rig}>
         <CinmuxWindow
           className={styles.window}

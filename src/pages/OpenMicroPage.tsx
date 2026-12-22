@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { MicroHero } from '../components/MicroHero'
 import { MicroLayers } from '../components/MicroLayers'
-import { MicroLit } from '../components/MicroLit'
 import { MicroSpecs } from '../components/MicroSpecs'
 import { ProductHero } from '../components/ProductHero'
 import { SiteShell } from '../components/SiteShell'
@@ -138,7 +137,6 @@ export function OpenMicroPage() {
                   >
                     {connectionIcons[index]}
                   </svg>
-                  <p className={styles.connectionLabel}>{card.label}</p>
                   <h3>{card.title}</h3>
                   <p>{card.body}</p>
                 </article>
@@ -191,10 +189,7 @@ export function OpenMicroPage() {
           </div>
         </section>
 
-        <div className={styles.signup}>
-          <MicroLit />
-          <WaitlistForm signup={openMicroSignup} />
-        </div>
+        <WaitlistForm signup={openMicroSignup} />
       </div>
     </SiteShell>
   )
