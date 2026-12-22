@@ -49,11 +49,15 @@ describe('page routing', () => {
     )
   })
 
-  it.each(['/products/wiimii', '/products/wiimii/'])('renders WiiMii at %s', (path) => {
+  it.each(['/products/wiimii', '/products/wiimii/'])('renders H-Net 565M at %s', (path) => {
     renderPath(path)
 
-    expect(screen.getByRole('heading', { level: 1, name: 'WiiMii' })).toBeInTheDocument()
-    expect(document.title).toBe('WiiMii — Kettle Moraine Research Labs')
+    expect(screen.getByRole('heading', { level: 1, name: 'H-Net 565M' })).toBeInTheDocument()
+    expect(document.title).toBe('H-Net 565M — Kettle Moraine Research Labs')
+    expect(screen.getByRole('link', { name: 'Model configuration' })).toHaveAttribute(
+      'href',
+      'https://github.com/satellitedown/byte-hnet/blob/main/configs/hnet_2stage_565m_coder.json',
+    )
     expect(screen.getByRole('link', { name: 'View source' })).toHaveAttribute(
       'href',
       'https://github.com/satellitedown/byte-hnet',

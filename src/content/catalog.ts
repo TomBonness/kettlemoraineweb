@@ -18,8 +18,8 @@ export const productCatalog = [
   },
   {
     id: 'wiimii',
-    name: 'WiiMii',
-    summary: 'A language model that reads text one byte at a time. No tokenizer.',
+    name: 'H-Net 565M',
+    summary: 'A coding model pretrained from scratch on 55 GB of code and text.',
     path: routes.wiimii,
   },
   {

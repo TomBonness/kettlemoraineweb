@@ -16,7 +16,7 @@ const navigation = [
 const encoder = new TextEncoder()
 
 function ByteReader() {
-  const [text, setText] = useState('Café')
+  const [text, setText] = useState('print("Café")')
   const bytes = encoder.encode(text)
   return (
     <div className={styles.bytes}>
@@ -39,13 +39,13 @@ export function WiiMiiPage() {
   return (
     <SiteShell currentPath={routes.wiimii} navigation={navigation} cta={{ label: 'GitHub', href: source }}>
       <ProductHero
-        title="WiiMii"
+        title="H-Net 565M"
         titleId="wiimii-title"
-        statement={<>Language, <em>byte by byte.</em></>}
-        lead="Most language models start with a fixed list of words and word fragments. We trained WiiMii from scratch to read raw bytes and learn where to split the text."
+        statement={<>Code, <em>byte by byte.</em></>}
+        lead="We pretrained this coding model from scratch on 55 GB of code and text. Instead of using a fixed tokenizer, H-Net learns where to split the bytes."
         primary={{ label: 'See the bytes', href: '#bytes' }}
         secondary={{ label: 'View source', href: source }}
-        baseline={['Two-stage H-Net', '256 possible byte values', 'PyTorch and Triton']}
+        baseline={['565 million parameters', 'Two-stage H-Net', 'PyTorch and Triton']}
       >
         <ProjectIllustration id="wiimii" />
       </ProductHero>
@@ -53,10 +53,10 @@ export function WiiMiiPage() {
       <section className={`section ${styles.section}`} id="bytes" aria-labelledby="bytes-title">
         <div className={`sectionInner ${styles.row}`}>
           <div>
-            <h2 id="bytes-title">Before the first layer.</h2>
+            <h2 id="bytes-title">What the model sees.</h2>
             <p>
-              Each pair of digits is one byte, written in hexadecimal. An “e” takes one byte.
-              An “é” takes two. WiiMii gets the whole sequence without a separate tokenizer.
+              Each pair of hexadecimal digits is one byte. Change “é” to “e” in the code
+              and watch two bytes become one.
             </p>
           </div>
           <ByteReader />
@@ -66,20 +66,21 @@ export function WiiMiiPage() {
       <section className={`section ${styles.section}`} id="training" aria-labelledby="training-title">
         <div className={`sectionInner ${styles.row}`}>
           <div>
-            <h2 id="training-title">The first run.</h2>
+            <h2 id="training-title">Pretraining.</h2>
             <p>
-              Our first model had 89 million parameters. We trained it on one RTX 5090, then
-              fine-tuned it on conversations.
+              For some examples, we cut out a piece of code. H-Net learned to fill the gap
+              using the code on either side.
             </p>
-            <a href={`${source}/blob/main/experiment_report.html`}>Experiment log <Arrow /></a>
+            <a href={`${source}/blob/main/configs/hnet_2stage_565m_coder.json`}>
+              Model configuration <Arrow />
+            </a>
           </div>
-          <table className={styles.table} aria-label="First WiiMii training run">
-            <thead>
-              <tr><th scope="col">Stage</th><th scope="col">Data</th><th scope="col">Time</th></tr>
-            </thead>
+          <table className={styles.table} aria-label="H-Net 565M pretraining results">
             <tbody>
-              <tr><th scope="row">Pretraining</th><td>1.98 GB of text</td><td>88 min</td></tr>
-              <tr><th scope="row">Fine-tuning</th><td>72,579 conversations</td><td>14 min</td></tr>
+              <tr><th scope="row">Data processed</th><td>55.05 GB</td></tr>
+              <tr><th scope="row">Training steps</th><td>115,233</td></tr>
+              <tr><th scope="row">Training time</th><td>24 h 28 min</td></tr>
+              <tr><th scope="row">Validation loss</th><td>0.5445 bits per byte</td></tr>
             </tbody>
           </table>
         </div>

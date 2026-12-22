@@ -6,7 +6,7 @@ const productionOrigin = 'https://kmrl.org'
  * Link previews (Messages, Slack, Discord, X…) cache the card image by its URL. Bump this whenever
  * the cards in public/social are re-rendered so shared links pick up the new image.
  */
-const socialImageVersion = 3
+const socialImageVersion = 4
 
 const companyCard = {
   image: '/social/company.png',
@@ -46,11 +46,11 @@ export const routeMetadata: Record<ProductId | 'home' | 'pending' | 'not-found',
   },
   wiimii: {
     path: routes.wiimii,
-    title: 'WiiMii — Kettle Moraine Research Labs',
+    title: 'H-Net 565M — Kettle Moraine Research Labs',
     description:
-      'WiiMii reads UTF-8 bytes without a tokenizer. See what goes into the model and how we trained it on a single RTX 5090.',
+      'We pretrained H-Net 565M from scratch on 55 GB of code and text. It reads raw bytes and learns where to split them.',
     image: '/social/wiimii.png',
-    imageAlt: 'WiiMii — a language model that reads raw bytes.',
+    imageAlt: 'H-Net 565M — a coding model pretrained from scratch on 55 GB of code and text.',
   },
   cinmux: {
     path: routes.cinmux,
