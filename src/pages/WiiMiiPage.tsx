@@ -74,7 +74,7 @@ export function WiiMiiPage() {
         title="H-Net 565M"
         titleId="wiimii-title"
         statement={<>The line it <em>left blank.</em></>}
-        lead="We pretrained a coding model from scratch on 55 GB of code and text. Then we asked it to finish a Fibonacci function. It gave us four spaces and three newlines."
+        lead="H-Net is a coding model that reads the raw bytes in a file. We pretrained it from scratch on 55 GB of code and text. Then we asked it to finish a Fibonacci function. It gave us four spaces and three newlines."
         primary={{ label: 'Read the story', href: '#bytes' }}
         secondary={{ label: 'View source', href: source }}
         baseline={['565 million parameters', 'Two-stage H-Net', 'PyTorch and Triton']}
@@ -87,11 +87,19 @@ export function WiiMiiPage() {
           <div>
             <h2 id="bytes-title">Where do you split a line of code?</h2>
             <p>
-              Usually, a tokenizer decides. It cuts the text into pieces before the model sees it.
+              Take <code>fib(10)</code>. Is the function name one piece or three? Do the
+              digits belong together? Most language models rely on a separate tokenizer
+              to make those decisions.
             </p>
             <p>
-              We gave H-Net the raw bytes instead. It learns which bytes belong together,
-              then which groups belong together. The transformer works on that shorter sequence.
+              H-Net starts with all seven bytes. It learns where to group neighboring
+              bytes, then makes a second pass over those groups. The boundaries depend
+              on the code around them.
+            </p>
+            <p>
+              For a training example of 4,096 bytes, we aimed for about 512 groups.
+              That gives the 24-layer transformer a shorter sequence to read. On the
+              way out, H-Net writes one byte at a time.
             </p>
           </div>
           <ByteReader />
@@ -103,9 +111,13 @@ export function WiiMiiPage() {
           <div>
             <h2 id="training-title">We hid the middle.</h2>
             <p>
-              For part of pretraining, we cut a piece out of a file and asked H-Net to put it
-              back. Sometimes we took out a whole block of code. Sometimes we cut right through
-              a variable name.
+              When you’re editing a function, the line below your cursor is a clue.
+              If it says <code>return a</code>, you know where the answer needs to end up.
+            </p>
+            <p>
+              So for part of pretraining, we cut a piece out of a file and gave H-Net
+              the code on both sides. Sometimes we took out a whole block. Sometimes we
+              cut right through a variable name. Its job was to put the missing bytes back.
             </p>
             <a href={`${source}/blob/main/configs/hnet_2stage_565m_coder.json`}>
               Model configuration <Arrow />
@@ -129,9 +141,14 @@ export function WiiMiiPage() {
               it got three right. The Fibonacci loop was still empty.
             </p>
             <p>
-              We fine-tuned it on code, then taught it to prefer answers that passed tests
-              over ones that failed. A later checkpoint filled eight of the same twelve gaps,
-              including the missing line in this loop.
+              After fine-tuning on code, we had H-Net try each of 824 training problems
+              six times. We tested the answers and assembled 291 pairs of solutions to
+              teach it to prefer code that passed over code that failed.
+            </p>
+            <p>
+              When we went back to the original twelve gaps, a later checkpoint filled
+              eight correctly. This time, it wrote the line that advances the Fibonacci
+              sequence.
             </p>
             <p className={styles.caption}>Recorded completions shown in a simplified function.</p>
           </div>

@@ -229,6 +229,43 @@
   text-wrap: balance;
 }
 
+.hardware {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.85rem, 1.25vw, 1.05rem);
+}
+
+.hardware :is(th, td) {
+  padding-block: 1rem;
+  border-bottom: 1px solid #c8ced7;
+  font-weight: 450;
+}
+
+.hardware thead {
+  color: var(--text-secondary);
+  font-size: 0.9em;
+}
+
+.hardware :is(th, td):not(:first-child) {
+  padding-left: 0.6rem;
+  text-align: right;
+}
+
+.hardware td:last-child {
+  color: var(--accent-strong);
+  font-weight: 550;
+}
+
+.testIntro {
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+
+.testIntro p:first-child {
+  margin-top: 0;
+}
+
 /* The two turns of the same coding conversation. */
 .prompts {
   grid-template-columns: repeat(2, 1fr);

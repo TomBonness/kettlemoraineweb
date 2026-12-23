@@ -13,25 +13,25 @@ export const productCatalog = [
   {
     id: 'qwengine',
     name: 'qwengine',
-    summary: 'A local inference engine for Qwen4 on one NVIDIA GPU.',
+    summary: 'Run Qwen4 on one NVIDIA GPU and connect it to the editor or coding agent you already use.',
     path: routes.qwengine,
   },
   {
     id: 'wiimii',
     name: 'H-Net 565M',
-    summary: 'A coding model pretrained from scratch on 55 GB of code and text.',
+    summary: 'Our coding model reads raw bytes. We pretrained it from scratch on 55 GB of code and text.',
     path: routes.wiimii,
   },
   {
     id: 'open-micro',
     name: 'Open Micro',
-    summary: 'A desktop controller with twelve keys, a dial, and a touch surface.',
+    summary: 'A programmable desktop controller with twelve keys, a dial you can press, and a touch surface.',
     path: routes.openMicro,
   },
   {
     id: 'cinmux',
     name: 'Cinmux',
-    summary: 'Close the window. Your terminals and agents keep running.',
+    summary: 'Group terminals by project and see which agent needs you. Close the window and your sessions keep running.',
     path: routes.cinmux,
   },
 ] as const

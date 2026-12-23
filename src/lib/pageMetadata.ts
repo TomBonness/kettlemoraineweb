@@ -6,7 +6,7 @@ const productionOrigin = 'https://kmrl.org'
  * Link previews (Messages, Slack, Discord, X…) cache the card image by its URL. Bump this whenever
  * the cards in public/social are re-rendered so shared links pick up the new image.
  */
-const socialImageVersion = 4
+const socialImageVersion = 5
 
 const companyCard = {
   image: '/social/company.png',
@@ -40,7 +40,7 @@ export const routeMetadata: Record<ProductId | 'home' | 'pending' | 'not-found',
     path: routes.qwengine,
     title: 'qwengine — Kettle Moraine Research Labs',
     description:
-      'How a follow-up question took qwengine from 720 to 1,592 tokens a second on one RTX 5090. Benchmarks and setup for running Qwen4 locally.',
+      'Run Qwen4-35B-A3B locally on one NVIDIA GPU. See how qwengine fits the model in 24 GB of VRAM, speeds up follow-up edits and connects to your editor.',
     image: '/social/qwengine.png',
     imageAlt: 'qwengine — run Qwen4 on a single NVIDIA GPU.',
   },

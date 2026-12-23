@@ -9,6 +9,7 @@ import styles from './Research.module.css'
 const source = `${github}/qwengine`
 const navigation = [
   { label: 'Projects', href: '/#products' },
+  { label: 'Hardware', href: '#hardware' },
   { label: 'The test', href: '#prompts' },
   { label: 'Benchmarks', href: '#benchmarks' },
   { label: 'Setup', href: '#setup' },
@@ -61,8 +62,8 @@ function DecodeSpeeds() {
         </div>
       ))}
       <p className={styles.caption}>
-        Tokens per second on repeated runs of this conversation. DFlash2 and greedy decoding
-        in both runs. Results vary by prompt.
+        Generated tokens per second, excluding time spent reading the prompt. We repeated
+        the same conversation with DFlash2 and greedy decoding in both conditions.
       </p>
     </figure>
   )
@@ -74,16 +75,72 @@ export function QwenginePage() {
       <ProductHero
         title="qwengine"
         titleId="qwengine-title"
-        statement={<>The cost of a <em>follow-up.</em></>}
-        lead="We built a C++ and CUDA engine to run Qwen4-35B-A3B on one GPU. On an RTX 5090, it answered our first coding prompt at 1,100 tokens a second. Then we asked for one small change."
+        statement={<>A local engine for <em>Qwen4.</em></>}
+        lead="We built qwengine to run Qwen4-35B-A3B on a single NVIDIA GPU. Connect your editor or coding agent to the local server and ask it to review a patch, explain a failing test, or read a screenshot. Your code doesn’t need to leave your machine."
         primary={{ label: 'Get started', href: '#setup' }}
         secondary={{ label: 'View source', href: source }}
-        baseline={['RTX 3090, 4090, 5090 and DGX Spark', 'OpenAI and Anthropic APIs', 'Apache 2.0']}
+        baseline={['C++ and CUDA', 'Compatible with OpenAI and Anthropic APIs', 'Apache 2.0']}
       >
         <ProjectIllustration id="gpu-assembly" />
       </ProductHero>
 
-      <section className={`section ${styles.section}`} id="prompts" aria-label="The two benchmark prompts">
+      <section className={`section ${styles.section}`} id="hardware" aria-labelledby="hardware-title">
+        <div className={`sectionInner ${styles.row}`}>
+          <div>
+            <h2 id="hardware-title">How it fits on one card.</h2>
+            <p>
+              Qwen writes one token at a time. A token can be a word, part of a word,
+              or a single semicolon. For each one, Qwen activates about 3 billion of
+              its 35 billion parameters.
+            </p>
+            <p>
+              The model chooses which specialized networks, or experts, to use as it
+              writes. We keep all those experts on the GPU by storing their weights
+              in a compact four-bit format called NVFP4.
+            </p>
+            <p>
+              Qwen also has a lookup table for pairs and triples of tokens. That table alone
+              takes up about 19 GiB. On a 24 or 32 GB card, qwengine keeps it in system RAM
+              and fetches just the rows it needs.
+            </p>
+            <a href={`${source}#model-quality-abliterated-v3`}>About the model weights <Arrow /></a>
+          </div>
+          <div>
+            <table className={styles.hardware} aria-label="Default context window by GPU">
+              <thead>
+                <tr><th scope="col">GPU</th><th scope="col">Memory</th><th scope="col">Default context</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">RTX 3090</th><td>24 GB</td><td>64K tokens</td></tr>
+                <tr><th scope="row">RTX 4090</th><td>24 GB</td><td>64K tokens</td></tr>
+                <tr><th scope="row">RTX 5090</th><td>32 GB</td><td>256K tokens</td></tr>
+                <tr><th scope="row">DGX Spark</th><td>128 GB shared</td><td>256K tokens</td></tr>
+              </tbody>
+            </table>
+            <p>
+              The context window is how much Qwen can see at once, including your files,
+              earlier replies and test output. The conversation cache grows as you work,
+              so a short question doesn’t reserve the whole window in GPU memory.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className={`section ${styles.section}`} id="prompts" aria-labelledby="prompts-title">
+        <div className={`sectionInner ${styles.row} ${styles.testIntro}`}>
+          <h2 id="prompts-title">The cost of a follow-up.</h2>
+          <div>
+            <p>
+              When you ask a coding agent to fix a bug, Qwen can request a file, propose
+              an edit and ask to run a test. The agent handles the tools and sends the
+              results back to qwengine. Each exchange gives the model another turn.
+            </p>
+            <p>
+              We wanted to know how fast that next turn could be. So we asked Qwen to
+              write a function, kept its answer in the conversation and changed one requirement.
+            </p>
+          </div>
+        </div>
         <div className={`sectionInner ${styles.prompts}`}>
           <div>
             <LinkedList />
@@ -105,15 +162,20 @@ export function QwenginePage() {
           <div>
             <h2 id="benchmarks-title">We let it look back.</h2>
             <p>
-              Speed fell to 720 tokens a second. A smaller model, DFlash2, was already
+              On an RTX 5090, the first answer came back at 1,100 tokens a second.
+              The follow-up dropped to 720. A smaller model, DFlash2, was already
               drafting several tokens at a time for Qwen to check in one pass.
             </p>
             <p>
-              An edit often repeats code from the first answer. When the last four or eight
-              tokens match an earlier reply, qwengine’s suffix cache can suggest what came
-              next. Qwen still checks every token.
+              We added a second source of drafts: Qwen’s own recent replies. When the
+              last four or eight tokens match a passage it’s written before, the suffix
+              cache proposes what came next. Qwen keeps the part it agrees with and
+              corrects the first mismatch.
             </p>
-            <p>With the cache on, the follow-up reached 1,592 tokens a second.</p>
+            <p>
+              With the cache warm, the follow-up reached 1,592 tokens a second. The more
+              code an edit preserves, the more chances the engine has to reuse a draft.
+            </p>
             <a href={`${source}#benchmarks`}>Full benchmarks <Arrow /></a>
           </div>
           <DecodeSpeeds />
@@ -124,15 +186,26 @@ export function QwenginePage() {
         <div className={`sectionInner ${styles.row}`}>
           <div>
             <h2 id="setup-title">Run it locally.</h2>
-            <p>On Linux, start with a supported NVIDIA GPU, at least 24 GB of VRAM, and 32 GB of system memory.</p>
+            <p>
+              On Linux, you’ll need a supported NVIDIA GPU with at least 24 GB of VRAM,
+              driver 580 or newer, and 32 GB of system RAM. Allow about 51 GB of disk
+              space for the model, the drafter and the build tools.
+            </p>
             <a href={`${source}#supported-gpus`}>Hardware requirements <Arrow /></a>
           </div>
           <div>
             <CopyCommand command="curl -fsSL https://raw.githubusercontent.com/satellitedown/qwengine/main/get.sh | bash" />
             <p>
-              Choose 1 to build the engine and download the model, then 5 to add the command line
-              tool. Run <code>qwengine start</code> and point your editor or coding agent at
-              {' '}<code>http://127.0.0.1:8004/v1</code>. Your prompts stay on your machine.
+              Choose 1 to build the engine and download both models, then 5 to install the
+              command line tool. Exit the installer and run <code>qwengine start</code>.
+            </p>
+            <p>
+              In your editor, choose an OpenAI-compatible provider. Set the base URL to{' '}
+              <code>http://127.0.0.1:8004/v1</code> and the model to <code>qwen4-35b-a3b</code>.
+            </p>
+            <p>
+              Run <code>qwengine status</code> to check the server and GPU memory.
+              When you need the card for something else, <code>qwengine stop</code> frees it.
             </p>
             <a href={`${source}/blob/main/get.sh`}>Read the installer <Arrow /></a>
           </div>
