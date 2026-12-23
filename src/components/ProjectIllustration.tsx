@@ -1,6 +1,8 @@
 import type { ProductId } from '../content/catalog'
 
-export function ProjectIllustration({ id, small = false }: { id: ProductId; small?: boolean }) {
+type Illustration = ProductId | 'fibonacci' | 'gpu-assembly'
+
+export function ProjectIllustration({ id, small = false }: { id: Illustration; small?: boolean }) {
   const src = `/illustrations/${id}`
   return (
     <img
